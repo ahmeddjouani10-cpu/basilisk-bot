@@ -1,0 +1,57 @@
+{
+  "app_settings": {
+    "theme": "dark",
+    "asset_pair": "EUR/USD OTC",
+    "payout_percentage": 92
+  },
+  "logic_settings": {
+    "velocity_threshold": 0.00015,
+    "acceleration_factor": 1.2,
+    "rsi_period": 7,
+    "snipe_zone": 4,
+    "allowed_durations": [
+      5,
+      15,
+      30,
+      60
+    ]
+  },
+  "coordinates": {
+    "price_region": [
+      885,
+      379,
+      945,
+      410
+    ],
+    "chart_region": [
+      43,
+      167,
+      947,
+      716
+    ],
+    "pair_region": [
+      61,
+      190,
+      196,
+      232
+    ],
+    "balance_region": [
+      987,
+      314,
+      1054,
+      343
+    ],
+    "payout_region": [
+      849,
+      119,
+      961,
+      170
+    ],
+    "trade_result_region": [
+      800,
+      500,
+      950,
+      550
+    ]
+  }
+}
