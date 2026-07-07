@@ -54,9 +54,9 @@ class SniperGUI(ctk.CTk):
         
         # 4 tabs
         self.tab_home = self.tab_view.add("🏠 الرئيسية")
-        self.tab_analysis = self.tab_view.add("📈 التحليل")
-        self.tab_trades = self.tab_view.add("💰 الصفقات")
-        self.tab_history = self.tab_view.add("📜 السجل")
+        self.tab_analysis = self.tab_view.add("〰 التحليل")
+        self.tab_trades = self.tab_view.add("📄 الصفقات")
+        self.tab_history = self.tab_view.add("📋 السجل")
         
         # Build pages
         self.build_home_page()
@@ -169,31 +169,23 @@ class SniperGUI(ctk.CTk):
         return out
 
     def _make_panel_decor(self, w, h):
-        """Decorative background for the main timer panel"""
-        base = self._gradient_rounded(w, h, (51, 57, 68), (25, 28, 35), radius=16)
-        img = base.copy()
-        d = ImageDraw.Draw(img)
-        import random
-        rnd = random.Random(7)
-        pts = [(rnd.randint(int(w * 0.5), max(w - 10, int(w * 0.5) + 1)), rnd.randint(10, max(h - 10, 11)))
-               for _ in range(9)]
-        for i in range(len(pts) - 1):
-            d.line([pts[i], pts[i + 1]], fill=(120, 140, 160, 70), width=1)
-        for p in pts:
-            d.ellipse([p[0] - 2, p[1] - 2, p[0] + 2, p[1] + 2], fill=(140, 160, 180, 110))
-        font_big = self._load_font(70, bold=False)
-        font_small = self._load_font(50, bold=False)
-        d.text((w - 95, h - 145), "€", font=font_big, fill=(90, 105, 125, 90))
-        d.text((w - 60, h - 60), "$", font=font_small, fill=(90, 105, 125, 70))
-        return img
+        """Simple gradient background for the timer panel"""
+        return self._gradient_rounded(w, h, (51, 57, 68), (25, 28, 35), radius=16)
 
     def _set_timer_text(self, text, glow_red=False):
         """Update the main timer as a glowing image"""
         color = self.colors['red_glow'] if glow_red else self.colors['yellow_glow']
-        img = self._glow_image(text, 100, color, color, blur=18, pad=40, bold=True)
+        img = self._glow_image(text, 80, color, color, blur=16, pad=34, bold=True)
         ck_img = ctk.CTkImage(light_image=img, dark_image=img, size=img.size)
         self.home_timer_lbl.configure(image=ck_img, text="")
         self.home_timer_lbl.image = ck_img
+
+    def _set_signal_text(self, text, color):
+        """Update the signal display text with glow effect"""
+        img = self._glow_image(text, 56, color, color, blur=16, pad=30, bold=True)
+        ck_img = ctk.CTkImage(light_image=img, dark_image=img, size=img.size)
+        self.home_signal_text_lbl.configure(image=ck_img, text="")
+        self.home_signal_text_lbl.image = ck_img
 
     def _paint_panel_decor(self, event):
         w, h = max(event.width, 10), max(event.height, 10)
@@ -244,7 +236,7 @@ class SniperGUI(ctk.CTk):
                                              corner_radius=12, border_width=1, border_color=self.colors['border_soft'])
         self.stats_pair_frame.place(relx=0.0, rely=0.0, relwidth=0.245, relheight=1.0)
         
-        self.stats_pair_icon = ctk.CTkLabel(self.stats_pair_frame, text="📦 🇦🇺🇳🇿", 
+        self.stats_pair_icon = ctk.CTkLabel(self.stats_pair_frame, text="Ψ 🇦🇺🇳🇿", 
                                             font=("Segoe UI Emoji", 13))
         self.stats_pair_icon.pack(pady=(10, 2))
         self.stats_pair_value = ctk.CTkLabel(self.stats_pair_frame, text="---", font=("Arial", 13, "bold"), 
@@ -261,7 +253,7 @@ class SniperGUI(ctk.CTk):
         
         self.stats_market_icon = ctk.CTkLabel(self.stats_market_frame, text="🌍", font=("Segoe UI Emoji", 18))
         self.stats_market_icon.pack(pady=(10, 2))
-        self.stats_market_value = ctk.CTkLabel(self.stats_market_frame, text="OTC", font=("Arial", 14, "bold"), 
+        self.stats_market_value = ctk.CTkLabel(self.stats_market_frame, text="REAL", font=("Arial", 14, "bold"), 
                                                text_color=self.colors['text_white'])
         self.stats_market_value.pack(pady=2)
         self.stats_market_lbl = ctk.CTkLabel(self.stats_market_frame, text="MARKET", font=("Arial", 9), 
@@ -275,9 +267,9 @@ class SniperGUI(ctk.CTk):
         
         self.stats_balance_icon_row = ctk.CTkFrame(self.stats_balance_frame, fg_color="transparent")
         self.stats_balance_icon_row.pack(pady=(10, 2))
-        self.stats_balance_icon1 = ctk.CTkLabel(self.stats_balance_icon_row, text="💵", font=("Segoe UI Emoji", 13))
+        self.stats_balance_icon1 = ctk.CTkLabel(self.stats_balance_icon_row, text="📷", font=("Segoe UI Emoji", 13))
         self.stats_balance_icon1.pack(side="left", padx=1)
-        self.stats_balance_icon2 = ctk.CTkLabel(self.stats_balance_icon_row, text="💸", font=("Segoe UI Emoji", 13))
+        self.stats_balance_icon2 = ctk.CTkLabel(self.stats_balance_icon_row, text="💲", font=("Segoe UI Emoji", 13))
         self.stats_balance_icon2.pack(side="left", padx=1)
         self.stats_balance_value = ctk.CTkLabel(self.stats_balance_frame, text="$0.0$", font=("Arial", 13, "bold"), 
                                                 text_color=self.colors['text_white'])
@@ -320,7 +312,7 @@ class SniperGUI(ctk.CTk):
         self._set_timer_text("60", glow_red=False)
         
         # ═══════════════════════════════════════════
-        # BUY BUTTON - with neon green glow
+        # SIGNAL DISPLAY - shows direction (BUY/SELL) with neon glow
         # ═══════════════════════════════════════════
         self.home_buy_wrap = ctk.CTkFrame(self.home_scroll, fg_color=self.colors['bg_app'], height=160)
         self.home_buy_wrap.pack(pady=(10, 8), padx=12, fill="x")
@@ -330,12 +322,14 @@ class SniperGUI(ctk.CTk):
         self.home_buy_glow_lbl = ctk.CTkLabel(self.home_buy_wrap, text="")
         self.home_buy_glow_lbl.place(relx=0.5, rely=0.5, anchor="center")
 
-        self.home_buy_btn = ctk.CTkButton(self.home_buy_wrap, text="BUY", width=370, height=130, 
-                                          fg_color="#0f190f", hover_color="#1f3f1f", 
-                                          font=("Arial", 56, "bold"), text_color="#79ff6e",
-                                          corner_radius=16, border_width=3, border_color=self.colors['green_glow'],
-                                          command=self.start_single_analysis)
-        self.home_buy_btn.place(relx=0.5, rely=0.5, anchor="center")
+        self.home_signal_display = ctk.CTkFrame(self.home_buy_wrap, fg_color="#0a0d13",
+                                                corner_radius=16, border_width=3,
+                                                border_color=self.colors['green_glow'])
+        self.home_signal_display.place(relx=0.5, rely=0.5, anchor="center", relwidth=0.95, relheight=0.82)
+
+        self.home_signal_text_lbl = ctk.CTkLabel(self.home_signal_display, text="")
+        self.home_signal_text_lbl.place(relx=0.5, rely=0.5, anchor="center")
+        self._set_signal_text("BUY", self.colors['green_glow'])
         
         # ═══════════════════════════════════════════
         # MARKET TYPE LABEL
@@ -352,7 +346,7 @@ class SniperGUI(ctk.CTk):
         self.home_control_frame.pack(fill="x", padx=12, pady=8)
         
         self.home_single_btn = ctk.CTkButton(self.home_control_frame, 
-                                             text="📊 تحليل مرة واحدة", 
+                                             text="تحليل مرة واحدة 📊", 
                                              width=130, height=50, 
                                              fg_color=self.colors['bg_card2'], hover_color="#3a4050", 
                                              font=("Arial", 12, "bold"), text_color=self.colors['text_white'],
@@ -361,7 +355,7 @@ class SniperGUI(ctk.CTk):
         self.home_single_btn.pack(side="left", padx=4, expand=True, fill="x")
         
         self.home_continuous_btn = ctk.CTkButton(self.home_control_frame, 
-                                                 text="🔄 مراقبة مستمرة", 
+                                                 text="مراقبة مستمرة 🔄", 
                                                  width=130, height=50, 
                                                  fg_color=self.colors['bg_card2'], hover_color="#3a4050", 
                                                  font=("Arial", 12, "bold"), text_color=self.colors['text_white'],
@@ -381,11 +375,11 @@ class SniperGUI(ctk.CTk):
         # STOP BUTTON - red
         # ═══════════════════════════════════════════
         self.home_stop_btn = ctk.CTkButton(self.home_scroll, 
-                                          text="إيقاف ✦", 
+                                          text="إيقاف          ✦", 
                                           width=380, height=50, 
-                                          fg_color="#781919", hover_color="#902020", 
+                                          fg_color="#2d0f0f", hover_color="#3a1515", 
                                           font=("Arial", 18, "bold"), text_color=self.colors['text_white'],
-                                          corner_radius=12, border_width=1, border_color=self.colors['red_glow'],
+                                          corner_radius=12, border_width=2, border_color=self.colors['red_glow'],
                                           command=self.stop_analysis)
         self.home_stop_btn.pack(pady=10, padx=12, fill="x")
         
@@ -395,8 +389,10 @@ class SniperGUI(ctk.CTk):
         self.home_duration_frame = ctk.CTkFrame(self.home_scroll, fg_color=self.colors['bg_app'])
         self.home_duration_frame.pack(fill="x", padx=12, pady=8)
         
+        duration_icons = {15: "⇗", 30: "🕐", 60: "⏱"}
         for d in [15, 30, 60]:
-            btn = ctk.CTkButton(self.home_duration_frame, text=f"⏱ {d}s", width=110, height=50, 
+            icon = duration_icons[d]
+            btn = ctk.CTkButton(self.home_duration_frame, text=f"{icon} {d}s", width=110, height=50, 
                                fg_color=self.colors['bg_card2'], hover_color="#3a4050", 
                                font=("Arial", 14, "bold"), text_color=self.colors['text_white'],
                                corner_radius=12, border_width=1, border_color=self.colors['border_soft'],
@@ -634,9 +630,13 @@ class SniperGUI(ctk.CTk):
         elif st == "SIGNAL":
             direction = data['dir']
             if direction == "BUY":
+                self.home_signal_display.configure(border_color=self.colors['green_glow'])
+                self._set_signal_text("BUY", self.colors['green_glow'])
                 self.home_signal_frame.configure(fg_color=self.colors['bg_card'], border_color=self.colors['green_glow'], border_width=3)
                 self.home_dir_lbl.configure(text="BUY", text_color=self.colors['green_glow'])
             else:
+                self.home_signal_display.configure(border_color=self.colors['red_glow'])
+                self._set_signal_text("SELL", self.colors['red_glow'])
                 self.home_signal_frame.configure(fg_color=self.colors['bg_card'], border_color=self.colors['red_glow'], border_width=3)
                 self.home_dir_lbl.configure(text="SELL", text_color=self.colors['red_glow'])
             
@@ -652,9 +652,13 @@ class SniperGUI(ctk.CTk):
         elif st == "EARLY_SIGNAL":
             direction = data['dir']
             if direction == "BUY":
+                self.home_signal_display.configure(border_color=self.colors['green_glow'])
+                self._set_signal_text("BUY", self.colors['green_glow'])
                 self.home_signal_frame.configure(fg_color=self.colors['bg_card'], border_color=self.colors['green_glow'], border_width=3)
                 self.home_dir_lbl.configure(text="EARLY BUY", text_color=self.colors['green_glow'])
             else:
+                self.home_signal_display.configure(border_color=self.colors['red_glow'])
+                self._set_signal_text("SELL", self.colors['red_glow'])
                 self.home_signal_frame.configure(fg_color=self.colors['bg_card'], border_color=self.colors['red_glow'], border_width=3)
                 self.home_dir_lbl.configure(text="EARLY SELL", text_color=self.colors['red_glow'])
             self.home_status_lbl.configure(text=f"إشارة مبكرة: {direction}")
@@ -665,6 +669,8 @@ class SniperGUI(ctk.CTk):
             self.stats_balance_value.configure(text=f"{data['balance']:,.2f}$")
             self.home_price_lbl.configure(text=f"PRICE: {data['price']}")
             self.home_status_lbl.configure(text=data['status'])
+            self.home_signal_display.configure(border_color=self.colors['green_glow'])
+            self._set_signal_text("BUY", self.colors['green_glow'])
             self.home_signal_frame.configure(fg_color=self.colors['bg_card'], border_color=self.colors['border_soft'], border_width=1)
             self.home_dir_lbl.configure(text="WAITING", text_color=self.colors['text_white'])
             
