@@ -53,10 +53,10 @@ class SniperGUI(ctk.CTk):
         )
         
         # 4 tabs
-        self.tab_home = self.tab_view.add("\U0001f3e0 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629")
-        self.tab_analysis = self.tab_view.add("\U0001f4c8 \u0627\u0644\u062a\u062d\u0644\u064a\u0644")
-        self.tab_trades = self.tab_view.add("\U0001f4b0 \u0627\u0644\u0635\u0641\u0642\u0627\u062a")
-        self.tab_history = self.tab_view.add("\U0001f4dc \u0627\u0644\u0633\u062c\u0644")
+        self.tab_home = self.tab_view.add("🏠 الرئيسية")
+        self.tab_analysis = self.tab_view.add("📈 التحليل")
+        self.tab_trades = self.tab_view.add("💰 الصفقات")
+        self.tab_history = self.tab_view.add("📜 السجل")
         
         # Build pages
         self.build_home_page()
@@ -106,10 +106,7 @@ class SniperGUI(ctk.CTk):
         
         for path in candidates:
             try:
-                if os.path.exists(path):
-                    return ImageFont.truetype(path, size)
-                else:
-                    return ImageFont.truetype(path, size)
+                return ImageFont.truetype(path, size)
             except (OSError, IOError):
                 continue
         return ImageFont.load_default()
@@ -186,7 +183,7 @@ class SniperGUI(ctk.CTk):
             d.ellipse([p[0] - 2, p[1] - 2, p[0] + 2, p[1] + 2], fill=(140, 160, 180, 110))
         font_big = self._load_font(70, bold=False)
         font_small = self._load_font(50, bold=False)
-        d.text((w - 95, h - 145), "\u20ac", font=font_big, fill=(90, 105, 125, 90))
+        d.text((w - 95, h - 145), "€", font=font_big, fill=(90, 105, 125, 90))
         d.text((w - 60, h - 60), "$", font=font_small, fill=(90, 105, 125, 70))
         return img
 
@@ -247,7 +244,7 @@ class SniperGUI(ctk.CTk):
                                              corner_radius=12, border_width=1, border_color=self.colors['border_soft'])
         self.stats_pair_frame.place(relx=0.0, rely=0.0, relwidth=0.245, relheight=1.0)
         
-        self.stats_pair_icon = ctk.CTkLabel(self.stats_pair_frame, text="\U0001f4e6 \U0001f1e6\U0001f1fa\U0001f1f3\U0001f1ff", 
+        self.stats_pair_icon = ctk.CTkLabel(self.stats_pair_frame, text="📦 🇦🇺🇳🇿", 
                                             font=("Segoe UI Emoji", 13))
         self.stats_pair_icon.pack(pady=(10, 2))
         self.stats_pair_value = ctk.CTkLabel(self.stats_pair_frame, text="---", font=("Arial", 13, "bold"), 
@@ -262,7 +259,7 @@ class SniperGUI(ctk.CTk):
                                                corner_radius=12, border_width=1, border_color=self.colors['border_soft'])
         self.stats_market_frame.place(relx=0.255, rely=0.0, relwidth=0.235, relheight=1.0)
         
-        self.stats_market_icon = ctk.CTkLabel(self.stats_market_frame, text="\U0001f30d", font=("Segoe UI Emoji", 18))
+        self.stats_market_icon = ctk.CTkLabel(self.stats_market_frame, text="🌍", font=("Segoe UI Emoji", 18))
         self.stats_market_icon.pack(pady=(10, 2))
         self.stats_market_value = ctk.CTkLabel(self.stats_market_frame, text="OTC", font=("Arial", 14, "bold"), 
                                                text_color=self.colors['text_white'])
@@ -278,9 +275,9 @@ class SniperGUI(ctk.CTk):
         
         self.stats_balance_icon_row = ctk.CTkFrame(self.stats_balance_frame, fg_color="transparent")
         self.stats_balance_icon_row.pack(pady=(10, 2))
-        self.stats_balance_icon1 = ctk.CTkLabel(self.stats_balance_icon_row, text="\U0001f4b5", font=("Segoe UI Emoji", 13))
+        self.stats_balance_icon1 = ctk.CTkLabel(self.stats_balance_icon_row, text="💵", font=("Segoe UI Emoji", 13))
         self.stats_balance_icon1.pack(side="left", padx=1)
-        self.stats_balance_icon2 = ctk.CTkLabel(self.stats_balance_icon_row, text="\U0001f4b8", font=("Segoe UI Emoji", 13))
+        self.stats_balance_icon2 = ctk.CTkLabel(self.stats_balance_icon_row, text="💸", font=("Segoe UI Emoji", 13))
         self.stats_balance_icon2.pack(side="left", padx=1)
         self.stats_balance_value = ctk.CTkLabel(self.stats_balance_frame, text="$0.0$", font=("Arial", 13, "bold"), 
                                                 text_color=self.colors['text_white'])
@@ -343,7 +340,7 @@ class SniperGUI(ctk.CTk):
         # ═══════════════════════════════════════════
         # MARKET TYPE LABEL
         # ═══════════════════════════════════════════
-        self.home_market_type_lbl = ctk.CTkLabel(self.home_scroll, text="\u0646\u0648\u0639 \u0627\u0644\u0633\u0648\u0642 : REAL", 
+        self.home_market_type_lbl = ctk.CTkLabel(self.home_scroll, text="نوع السوق : REAL", 
                                                font=("Arial", 14), 
                                                text_color=self.colors['text_grey'])
         self.home_market_type_lbl.pack(pady=(10, 8))
@@ -355,7 +352,7 @@ class SniperGUI(ctk.CTk):
         self.home_control_frame.pack(fill="x", padx=12, pady=8)
         
         self.home_single_btn = ctk.CTkButton(self.home_control_frame, 
-                                             text="\U0001f4ca \u062a\u062d\u0644\u064a\u0644 \u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629", 
+                                             text="📊 تحليل مرة واحدة", 
                                              width=130, height=50, 
                                              fg_color=self.colors['bg_card2'], hover_color="#3a4050", 
                                              font=("Arial", 12, "bold"), text_color=self.colors['text_white'],
@@ -364,7 +361,7 @@ class SniperGUI(ctk.CTk):
         self.home_single_btn.pack(side="left", padx=4, expand=True, fill="x")
         
         self.home_continuous_btn = ctk.CTkButton(self.home_control_frame, 
-                                                 text="\U0001f504 \u0645\u0631\u0627\u0642\u0628\u0629 \u0645\u0633\u062a\u0645\u0631\u0629", 
+                                                 text="🔄 مراقبة مستمرة", 
                                                  width=130, height=50, 
                                                  fg_color=self.colors['bg_card2'], hover_color="#3a4050", 
                                                  font=("Arial", 12, "bold"), text_color=self.colors['text_white'],
@@ -384,7 +381,7 @@ class SniperGUI(ctk.CTk):
         # STOP BUTTON - red
         # ═══════════════════════════════════════════
         self.home_stop_btn = ctk.CTkButton(self.home_scroll, 
-                                          text="\u0625\u064a\u0642\u0627\u0641 \u2726", 
+                                          text="إيقاف ✦", 
                                           width=380, height=50, 
                                           fg_color="#781919", hover_color="#902020", 
                                           font=("Arial", 18, "bold"), text_color=self.colors['text_white'],
@@ -399,7 +396,7 @@ class SniperGUI(ctk.CTk):
         self.home_duration_frame.pack(fill="x", padx=12, pady=8)
         
         for d in [15, 30, 60]:
-            btn = ctk.CTkButton(self.home_duration_frame, text=f"\u23f1 {d}s", width=110, height=50, 
+            btn = ctk.CTkButton(self.home_duration_frame, text=f"⏱ {d}s", width=110, height=50, 
                                fg_color=self.colors['bg_card2'], hover_color="#3a4050", 
                                font=("Arial", 14, "bold"), text_color=self.colors['text_white'],
                                corner_radius=12, border_width=1, border_color=self.colors['border_soft'],
@@ -410,7 +407,7 @@ class SniperGUI(ctk.CTk):
         # STATUS & PRICE SECTION
         # ═══════════════════════════════════════════
         self.home_status_lbl = ctk.CTkLabel(self.home_scroll, 
-                                           text="\u0641\u064a \u0627\u0646\u062a\u0638\u0627\u0631 \u0628\u062f\u0621 \u0627\u0644\u062a\u062d\u0644\u064a\u0644...", 
+                                           text="في انتظار بدء التحليل...", 
                                            font=("Arial", 12), 
                                            text_color=self.colors['text_grey'])
         self.home_status_lbl.pack(pady=(10, 4))
@@ -443,7 +440,7 @@ class SniperGUI(ctk.CTk):
         scroll = ctk.CTkScrollableFrame(self.tab_analysis, fg_color=self.colors['bg_app'])
         scroll.pack(fill="both", expand=True)
         
-        self.analysis_title = ctk.CTkLabel(scroll, text="\U0001f4ca \u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0633\u0648\u0642 \u0627\u0644\u0645\u062a\u0642\u062f\u0645", 
+        self.analysis_title = ctk.CTkLabel(scroll, text="📊 تحليل السوق المتقدم", 
                                           font=("Arial", 18, "bold"), 
                                           text_color=self.colors['yellow_glow'])
         self.analysis_title.pack(pady=15)
@@ -453,12 +450,12 @@ class SniperGUI(ctk.CTk):
                                                 corner_radius=12, border_width=1, border_color=self.colors['border_soft'])
         self.analysis_live_frame.pack(fill="x", padx=12, pady=8)
         
-        self.analysis_live_title = ctk.CTkLabel(self.analysis_live_frame, text="\u0627\u0644\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0645\u0628\u0627\u0634\u0631", 
+        self.analysis_live_title = ctk.CTkLabel(self.analysis_live_frame, text="التحليل المباشر", 
                                                font=("Arial", 13, "bold"), 
                                                text_color=self.colors['yellow_glow'])
         self.analysis_live_title.pack(pady=5)
         
-        self.analysis_live_desc = ctk.CTkLabel(self.analysis_live_frame, text="\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0644\u064a\u0644...", 
+        self.analysis_live_desc = ctk.CTkLabel(self.analysis_live_frame, text="جاري التحليل...", 
                                               font=("Arial", 12), 
                                               text_color=self.colors['text_white'])
         self.analysis_live_desc.pack(pady=8)
@@ -468,7 +465,7 @@ class SniperGUI(ctk.CTk):
                                                      corner_radius=12, border_width=1, border_color=self.colors['border_soft'])
         self.analysis_patterns_frame.pack(fill="x", padx=12, pady=8)
         
-        self.analysis_patterns_title = ctk.CTkLabel(self.analysis_patterns_frame, text="\u0627\u0644\u0623\u0646\u0645\u0627\u0637 \u0627\u0644\u0645\u062a\u0642\u062f\u0645\u0629", 
+        self.analysis_patterns_title = ctk.CTkLabel(self.analysis_patterns_frame, text="الأنماط المتقدمة", 
                                                    font=("Arial", 13, "bold"), 
                                                    text_color=self.colors['yellow_glow'])
         self.analysis_patterns_title.pack(pady=5)
@@ -484,13 +481,13 @@ class SniperGUI(ctk.CTk):
                                                 corner_radius=12, border_width=1, border_color=self.colors['border_soft'])
         self.analysis_stats_frame.pack(fill="x", padx=12, pady=8)
         
-        self.analysis_stats_title = ctk.CTkLabel(self.analysis_stats_frame, text="\u0625\u062d\u0635\u0627\u0626\u064a\u0627\u062a \u0627\u0644\u062a\u062d\u0644\u064a\u0644", 
+        self.analysis_stats_title = ctk.CTkLabel(self.analysis_stats_frame, text="إحصائيات التحليل", 
                                                font=("Arial", 13, "bold"), 
                                                text_color=self.colors['yellow_glow'])
         self.analysis_stats_title.pack(pady=5)
         
         self.analysis_stats_lbl = ctk.CTkLabel(self.analysis_stats_frame, 
-                                              text="\u0627\u0644\u0627\u062a\u062c\u0627\u0647: --- | \u0627\u0644\u0632\u062e\u0645: --- | \u0627\u0644\u062a\u0642\u0644\u0628: ---", 
+                                              text="الاتجاه: --- | الزخم: --- | التقلب: ---", 
                                               font=("Arial", 12), 
                                               text_color=self.colors['text_white'])
         self.analysis_stats_lbl.pack(pady=8)
@@ -500,7 +497,7 @@ class SniperGUI(ctk.CTk):
         scroll = ctk.CTkScrollableFrame(self.tab_trades, fg_color=self.colors['bg_app'])
         scroll.pack(fill="both", expand=True)
         
-        self.trades_title = ctk.CTkLabel(scroll, text="\U0001f4b0 \u0627\u0644\u0635\u0641\u0642\u0627\u062a \u0627\u0644\u0646\u0634\u0637\u0629", 
+        self.trades_title = ctk.CTkLabel(scroll, text="💰 الصفقات النشطة", 
                                         font=("Arial", 18, "bold"), 
                                         text_color=self.colors['yellow_glow'])
         self.trades_title.pack(pady=15)
@@ -510,12 +507,12 @@ class SniperGUI(ctk.CTk):
                                                 corner_radius=12, border_width=1, border_color=self.colors['border_soft'])
         self.trades_active_frame.pack(fill="x", padx=12, pady=8)
         
-        self.trades_active_title = ctk.CTkLabel(self.trades_active_frame, text="\u0627\u0644\u0635\u0641\u0642\u0629 \u0627\u0644\u0646\u0634\u0637\u0629", 
+        self.trades_active_title = ctk.CTkLabel(self.trades_active_frame, text="الصفقة النشطة", 
                                                font=("Arial", 13, "bold"), 
                                                text_color=self.colors['yellow_glow'])
         self.trades_active_title.pack(pady=5)
         
-        self.trades_active_info = ctk.CTkLabel(self.trades_active_frame, text="\u0644\u0627 \u062a\u0648\u062c\u062f \u0635\u0641\u0642\u0629 \u0646\u0634\u0637\u0629", 
+        self.trades_active_info = ctk.CTkLabel(self.trades_active_frame, text="لا توجد صفقة نشطة", 
                                               font=("Arial", 12), 
                                               text_color=self.colors['text_white'])
         self.trades_active_info.pack(pady=8)
@@ -525,7 +522,7 @@ class SniperGUI(ctk.CTk):
                                                  corner_radius=12, border_width=1, border_color=self.colors['border_soft'])
         self.trades_recent_frame.pack(fill="x", padx=12, pady=8)
         
-        self.trades_recent_title = ctk.CTkLabel(self.trades_recent_frame, text="\u0622\u062e\u0631 10 \u0635\u0641\u0642\u0627\u062a", 
+        self.trades_recent_title = ctk.CTkLabel(self.trades_recent_frame, text="آخر 10 صفقات", 
                                                font=("Arial", 13, "bold"), 
                                                text_color=self.colors['yellow_glow'])
         self.trades_recent_title.pack(pady=5)
@@ -541,13 +538,13 @@ class SniperGUI(ctk.CTk):
                                                corner_radius=12, border_width=1, border_color=self.colors['border_soft'])
         self.trades_stats_frame.pack(fill="x", padx=12, pady=8)
         
-        self.trades_stats_title = ctk.CTkLabel(self.trades_stats_frame, text="\u0625\u062d\u0635\u0627\u0626\u064a\u0627\u062a \u0627\u0644\u0635\u0641\u0642\u0627\u062a", 
+        self.trades_stats_title = ctk.CTkLabel(self.trades_stats_frame, text="إحصائيات الصفقات", 
                                               font=("Arial", 13, "bold"), 
                                               text_color=self.colors['yellow_glow'])
         self.trades_stats_title.pack(pady=5)
         
         self.trades_stats_lbl = ctk.CTkLabel(self.trades_stats_frame, 
-                                           text="\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a: 0 | \u0631\u0627\u0628\u062d\u0629: 0 | \u062e\u0627\u0633\u0631\u0629: 0 | \u0646\u0633\u0628\u0629 \u0627\u0644\u0641\u0648\u0632: 0%", 
+                                           text="الإجمالي: 0 | رابحة: 0 | خاسرة: 0 | نسبة الفوز: 0%", 
                                            font=("Arial", 12), 
                                            text_color=self.colors['text_white'])
         self.trades_stats_lbl.pack(pady=8)
@@ -557,7 +554,7 @@ class SniperGUI(ctk.CTk):
         scroll = ctk.CTkScrollableFrame(self.tab_history, fg_color=self.colors['bg_app'])
         scroll.pack(fill="both", expand=True)
         
-        self.history_title = ctk.CTkLabel(scroll, text="\U0001f4dc \u0633\u062c\u0644 \u0627\u0644\u0625\u0634\u0627\u0631\u0627\u062a", 
+        self.history_title = ctk.CTkLabel(scroll, text="📜 سجل الإشارات", 
                                          font=("Arial", 18, "bold"), 
                                          text_color=self.colors['yellow_glow'])
         self.history_title.pack(pady=15)
@@ -567,7 +564,7 @@ class SniperGUI(ctk.CTk):
                                                   corner_radius=12, border_width=1, border_color=self.colors['border_soft'])
         self.history_signals_frame.pack(fill="x", padx=12, pady=8)
         
-        self.history_signals_title = ctk.CTkLabel(self.history_signals_frame, text="\u062a\u0627\u0631\u064a\u062e \u0627\u0644\u0625\u0634\u0627\u0631\u0627\u062a", 
+        self.history_signals_title = ctk.CTkLabel(self.history_signals_frame, text="تاريخ الإشارات", 
                                                  font=("Arial", 13, "bold"), 
                                                  text_color=self.colors['yellow_glow'])
         self.history_signals_title.pack(pady=5)
@@ -583,7 +580,7 @@ class SniperGUI(ctk.CTk):
                                                   corner_radius=12, border_width=1, border_color=self.colors['border_soft'])
         self.history_trades_frame.pack(fill="x", padx=12, pady=8)
         
-        self.history_trades_title = ctk.CTkLabel(self.history_trades_frame, text="\u0633\u062c\u0644 \u0627\u0644\u0635\u0641\u0642\u0627\u062a \u0627\u0644\u0643\u0627\u0645\u0644", 
+        self.history_trades_title = ctk.CTkLabel(self.history_trades_frame, text="سجل الصفقات الكامل", 
                                                  font=("Arial", 13, "bold"), 
                                                  text_color=self.colors['yellow_glow'])
         self.history_trades_title.pack(pady=5)
@@ -597,21 +594,21 @@ class SniperGUI(ctk.CTk):
     def change_duration(self, d):
         self.engine.analysis_duration = d
         self._set_timer_text(str(d), glow_red=False)
-        self.home_status_lbl.configure(text=f"\u062a\u0645 \u0627\u0644\u062a\u063a\u064a\u064a\u0631 \u0625\u0644\u0649 {d}s")
+        self.home_status_lbl.configure(text=f"تم التغيير إلى {d}s")
 
     def start_single_analysis(self):
         self.engine.start_single_analysis()
-        self.home_status_lbl.configure(text="\u0628\u062f\u0621 \u062a\u062d\u0644\u064a\u0644 \u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629...")
+        self.home_status_lbl.configure(text="بدء تحليل مرة واحدة...")
         self.home_dir_lbl.configure(text="ANALYZING", text_color="#00D4FF")
 
     def start_continuous_monitoring(self):
         self.engine.start_continuous_monitoring()
-        self.home_status_lbl.configure(text="\u0628\u062f\u0621 \u0627\u0644\u0645\u0631\u0627\u0642\u0628\u0629 \u0627\u0644\u0645\u0633\u062a\u0645\u0631\u0629...")
+        self.home_status_lbl.configure(text="بدء المراقبة المستمرة...")
         self.home_dir_lbl.configure(text="MONITORING", text_color="#FF6B6B")
 
     def stop_analysis(self):
         self.engine.stop_analysis()
-        self.home_status_lbl.configure(text="\u062a\u0645 \u0627\u0644\u0625\u064a\u0642\u0627\u0641")
+        self.home_status_lbl.configure(text="تم الإيقاف")
         self.home_dir_lbl.configure(text="WAITING", text_color="#555")
         self._set_timer_text(str(self.engine.analysis_duration), glow_red=False)
     
@@ -621,8 +618,8 @@ class SniperGUI(ctk.CTk):
         new_type = "REAL" if current_type == "OTC" else "OTC"
         self.engine.set_market_type(new_type)
         self.home_market_type_btn.configure(text=new_type)
-        self.home_market_type_lbl.configure(text=f"\u0646\u0648\u0639 \u0627\u0644\u0633\u0648\u0642 : {new_type}")
-        self.home_status_lbl.configure(text=f"\u062a\u0645 \u0627\u0644\u062a\u063a\u064a\u064a\u0631 \u0625\u0644\u0649 {new_type}")
+        self.home_market_type_lbl.configure(text=f"نوع السوق : {new_type}")
+        self.home_status_lbl.configure(text=f"تم التغيير إلى {new_type}")
 
     def update_ui(self, data):
         st = data.get("state")
@@ -643,14 +640,14 @@ class SniperGUI(ctk.CTk):
                 self.home_signal_frame.configure(fg_color=self.colors['bg_card'], border_color=self.colors['red_glow'], border_width=3)
                 self.home_dir_lbl.configure(text="SELL", text_color=self.colors['red_glow'])
             
-            reason = data.get('reason', '\u0625\u0634\u0627\u0631\u0629 \u0646\u0647\u0627\u0626\u064a\u0629')
+            reason = data.get('reason', 'إشارة نهائية')
             conf = data.get('conf', 70)
-            self.home_status_lbl.configure(text=f"\u0625\u0634\u0627\u0631\u0629: {direction} - {reason} - \u062b\u0642\u0629: {conf}%")
+            self.home_status_lbl.configure(text=f"إشارة: {direction} - {reason} - ثقة: {conf}%")
             
             self.analysis_patterns_text.delete("1.0", "end")
-            self.analysis_patterns_text.insert("end", f"\u0627\u0644\u0625\u0634\u0627\u0631\u0629: {direction}\n")
-            self.analysis_patterns_text.insert("end", f"\u0627\u0644\u0633\u0628\u0628: {reason}\n")
-            self.analysis_patterns_text.insert("end", f"\u0627\u0644\u062b\u0642\u0629: {conf}%\n")
+            self.analysis_patterns_text.insert("end", f"الإشارة: {direction}\n")
+            self.analysis_patterns_text.insert("end", f"السبب: {reason}\n")
+            self.analysis_patterns_text.insert("end", f"الثقة: {conf}%\n")
             
         elif st == "EARLY_SIGNAL":
             direction = data['dir']
@@ -660,7 +657,7 @@ class SniperGUI(ctk.CTk):
             else:
                 self.home_signal_frame.configure(fg_color=self.colors['bg_card'], border_color=self.colors['red_glow'], border_width=3)
                 self.home_dir_lbl.configure(text="EARLY SELL", text_color=self.colors['red_glow'])
-            self.home_status_lbl.configure(text=f"\u0625\u0634\u0627\u0631\u0629 \u0645\u0628\u0643\u0631\u0629: {direction}")
+            self.home_status_lbl.configure(text=f"إشارة مبكرة: {direction}")
             
         elif st == "IDLE":
             self._set_timer_text(str(data['timer']), glow_red=False)
@@ -674,22 +671,22 @@ class SniperGUI(ctk.CTk):
         elif st == "TRADE_RESULT":
             result = data['result']
             if result == "WIN":
-                self.home_trade_result_lbl.configure(text="\U0001f389 \u0635\u0641\u0642\u0629 \u0631\u0627\u0628\u062d\u0629!", text_color=self.colors['green_glow'])
+                self.home_trade_result_lbl.configure(text="🎉 صفقة رابحة!", text_color=self.colors['green_glow'])
             else:
-                self.home_trade_result_lbl.configure(text="\U0001f614 \u0635\u0641\u0642\u0629 \u062e\u0627\u0633\u0631\u0629", text_color=self.colors['red_glow'])
+                self.home_trade_result_lbl.configure(text="😔 صفقة خاسرة", text_color=self.colors['red_glow'])
         
         elif st == "MARKET_ANALYSIS":
             self.analysis_live_desc.configure(text=data['analysis'])
         
         elif st == "PAIR_CHANGED":
-            self.home_status_lbl.configure(text=f"\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0632\u0648\u062c: {data['pair']}")
-            self.analysis_live_desc.configure(text="\u062c\u0627\u0631\u064a \u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u062a\u062d\u0644\u064a\u0644...")
+            self.home_status_lbl.configure(text=f"تغيير الزوج: {data['pair']}")
+            self.analysis_live_desc.configure(text="جاري إعادة التحليل...")
         
         elif st == "TIMER_RESET":
             reason = data.get('reason', '')
             if reason == "SIGNAL_REVERSAL":
-                self.home_status_lbl.configure(text="\u0639\u0648\u062f\u0629 \u0627\u0644\u0639\u062f\u0627\u062f - \u0625\u0634\u0627\u0631\u0629 \u0639\u0643\u0633\u064a\u0629")
-                self.analysis_live_desc.configure(text="\u0631\u0635\u062f \u0625\u0634\u0627\u0631\u0629 \u0639\u0643\u0633 \u0627\u0644\u0627\u062a\u062c\u0627\u0647 - \u0628\u062f\u0621 \u062a\u062d\u0644\u064a\u0644 \u062c\u062f\u064a\u062f")
+                self.home_status_lbl.configure(text="عودة العداد - إشارة عكسية")
+                self.analysis_live_desc.configure(text="رصد إشارة عكس الاتجاه - بدء تحليل جديد")
         
         elif st == "SIGNAL_HISTORY":
             history = data.get('history', [])
@@ -698,7 +695,7 @@ class SniperGUI(ctk.CTk):
                 direction = signal['direction']
                 reason = signal['reason']
                 conf = signal['confidence']
-                text = f"{i}. {direction.upper()} - {reason} - \u062b\u0642\u0629: {conf}%\n"
+                text = f"{i}. {direction.upper()} - {reason} - ثقة: {conf}%\n"
                 self.history_signals_text.insert("end", text)
         
         elif st == "TRADE_STARTED":
@@ -706,8 +703,8 @@ class SniperGUI(ctk.CTk):
             pair = data['pair']
             duration = data['duration']
             market_type = data['market_type']
-            self.home_status_lbl.configure(text=f"\u0635\u0641\u0642\u0629 \u062c\u062f\u064a\u062f\u0629: {direction} - {pair} - {duration}s - {market_type}")
-            self.trades_active_info.configure(text=f"\u0627\u0644\u0627\u062a\u062c\u0627\u0647: {direction} | \u0627\u0644\u0632\u0648\u062c: {pair} | \u0627\u0644\u0645\u062f\u0629: {duration}s | \u0627\u0644\u0646\u0648\u0639: {market_type}")
+            self.home_status_lbl.configure(text=f"صفقة جديدة: {direction} - {pair} - {duration}s - {market_type}")
+            self.trades_active_info.configure(text=f"الاتجاه: {direction} | الزوج: {pair} | المدة: {duration}s | النوع: {market_type}")
             
         elif st == "TRADE_ENDED":
             trade = data['trade']
@@ -717,9 +714,9 @@ class SniperGUI(ctk.CTk):
             pair = trade['pair']
             
             if result == "WIN":
-                self.home_trade_result_lbl.configure(text=f"\U0001f389 \u0635\u0641\u0642\u0629 \u0631\u0627\u0628\u062d\u0629! {direction} - {pair}", text_color=self.colors['green_glow'])
+                self.home_trade_result_lbl.configure(text=f"🎉 صفقة رابحة! {direction} - {pair}", text_color=self.colors['green_glow'])
             else:
-                self.home_trade_result_lbl.configure(text=f"\U0001f614 \u0635\u0641\u0642\u0629 \u062e\u0627\u0633\u0631\u0629 {direction} - {pair}", text_color=self.colors['red_glow'])
+                self.home_trade_result_lbl.configure(text=f"😔 صفقة خاسرة {direction} - {pair}", text_color=self.colors['red_glow'])
             
             # Update trades page
             self.trades_recent_text.delete("1.0", "end")
@@ -728,7 +725,7 @@ class SniperGUI(ctk.CTk):
                 d = t['direction']
                 p = t['pair']
                 mt = t['market_type']
-                color = "\U0001f7e2" if r == "WIN" else "\U0001f534"
+                color = "🟢" if r == "WIN" else "🔴"
                 text = f"{i}. {color} {d} - {p} - {mt}\n"
                 self.trades_recent_text.insert("end", text)
             
@@ -739,23 +736,23 @@ class SniperGUI(ctk.CTk):
                 d = t['direction']
                 p = t['pair']
                 mt = t['market_type']
-                color = "\U0001f7e2" if r == "WIN" else "\U0001f534"
+                color = "🟢" if r == "WIN" else "🔴"
                 text = f"{i}. {color} {d} - {p} - {mt}\n"
                 self.history_trades_text.insert("end", text)
             
             # Update stats
             stats = self.engine.get_trade_statistics()
-            self.trades_stats_lbl.configure(text=f"\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a: {stats['total']} | \u0631\u0627\u0628\u062d\u0629: {stats['wins']} | \u062e\u0627\u0633\u0631\u0629: {stats['losses']} | \u0646\u0633\u0628\u0629 \u0627\u0644\u0641\u0648\u0632: {stats['win_rate']:.1f}%")
+            self.trades_stats_lbl.configure(text=f"الإجمالي: {stats['total']} | رابحة: {stats['wins']} | خاسرة: {stats['losses']} | نسبة الفوز: {stats['win_rate']:.1f}%")
             
             # Update W/L bar
             self.stats_win_value.configure(text=f"{stats['wins']}/{stats['losses']}")
             
             # Update active trade
-            self.trades_active_info.configure(text="\u0644\u0627 \u062a\u0648\u062c\u062f \u0635\u0641\u0642\u0629 \u0646\u0634\u0637\u0629")
+            self.trades_active_info.configure(text="لا توجد صفقة نشطة")
         
         elif st == "MARKET_TYPE_CHANGED":
             market_type = data['market_type']
             self.stats_market_value.configure(text=market_type)
             self.home_market_type_btn.configure(text=market_type)
-            self.home_market_type_lbl.configure(text=f"\u0646\u0648\u0639 \u0627\u0644\u0633\u0648\u0642 : {market_type}")
-            self.home_status_lbl.configure(text=f"\u0646\u0648\u0639 \u0627\u0644\u0633\u0648\u0642: {market_type}")
+            self.home_market_type_lbl.configure(text=f"نوع السوق : {market_type}")
+            self.home_status_lbl.configure(text=f"نوع السوق: {market_type}")
