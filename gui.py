@@ -54,9 +54,9 @@ class SniperGUI(ctk.CTk):
         
         # 4 tabs
         self.tab_home = self.tab_view.add("🏠 الرئيسية")
-        self.tab_analysis = self.tab_view.add("📈 التحليل")
-        self.tab_trades = self.tab_view.add("💰 الصفقات")
-        self.tab_history = self.tab_view.add("📜 السجل")
+        self.tab_analysis = self.tab_view.add("〰 التحليل")
+        self.tab_trades = self.tab_view.add("📄 الصفقات")
+        self.tab_history = self.tab_view.add("📋 السجل")
         
         # Build pages
         self.build_home_page()
@@ -244,7 +244,7 @@ class SniperGUI(ctk.CTk):
                                              corner_radius=12, border_width=1, border_color=self.colors['border_soft'])
         self.stats_pair_frame.place(relx=0.0, rely=0.0, relwidth=0.245, relheight=1.0)
         
-        self.stats_pair_icon = ctk.CTkLabel(self.stats_pair_frame, text="📦 🇦🇺🇳🇿", 
+        self.stats_pair_icon = ctk.CTkLabel(self.stats_pair_frame, text="Ψ 🇦🇺🇳🇿", 
                                             font=("Segoe UI Emoji", 13))
         self.stats_pair_icon.pack(pady=(10, 2))
         self.stats_pair_value = ctk.CTkLabel(self.stats_pair_frame, text="---", font=("Arial", 13, "bold"), 
@@ -261,7 +261,7 @@ class SniperGUI(ctk.CTk):
         
         self.stats_market_icon = ctk.CTkLabel(self.stats_market_frame, text="🌍", font=("Segoe UI Emoji", 18))
         self.stats_market_icon.pack(pady=(10, 2))
-        self.stats_market_value = ctk.CTkLabel(self.stats_market_frame, text="OTC", font=("Arial", 14, "bold"), 
+        self.stats_market_value = ctk.CTkLabel(self.stats_market_frame, text="REAL", font=("Arial", 14, "bold"), 
                                                text_color=self.colors['text_white'])
         self.stats_market_value.pack(pady=2)
         self.stats_market_lbl = ctk.CTkLabel(self.stats_market_frame, text="MARKET", font=("Arial", 9), 
@@ -275,9 +275,9 @@ class SniperGUI(ctk.CTk):
         
         self.stats_balance_icon_row = ctk.CTkFrame(self.stats_balance_frame, fg_color="transparent")
         self.stats_balance_icon_row.pack(pady=(10, 2))
-        self.stats_balance_icon1 = ctk.CTkLabel(self.stats_balance_icon_row, text="💵", font=("Segoe UI Emoji", 13))
+        self.stats_balance_icon1 = ctk.CTkLabel(self.stats_balance_icon_row, text="📷", font=("Segoe UI Emoji", 13))
         self.stats_balance_icon1.pack(side="left", padx=1)
-        self.stats_balance_icon2 = ctk.CTkLabel(self.stats_balance_icon_row, text="💸", font=("Segoe UI Emoji", 13))
+        self.stats_balance_icon2 = ctk.CTkLabel(self.stats_balance_icon_row, text="💲", font=("Segoe UI Emoji", 13))
         self.stats_balance_icon2.pack(side="left", padx=1)
         self.stats_balance_value = ctk.CTkLabel(self.stats_balance_frame, text="$0.0$", font=("Arial", 13, "bold"), 
                                                 text_color=self.colors['text_white'])
@@ -352,7 +352,7 @@ class SniperGUI(ctk.CTk):
         self.home_control_frame.pack(fill="x", padx=12, pady=8)
         
         self.home_single_btn = ctk.CTkButton(self.home_control_frame, 
-                                             text="📊 تحليل مرة واحدة", 
+                                             text="تحليل مرة واحدة 📊", 
                                              width=130, height=50, 
                                              fg_color=self.colors['bg_card2'], hover_color="#3a4050", 
                                              font=("Arial", 12, "bold"), text_color=self.colors['text_white'],
@@ -361,7 +361,7 @@ class SniperGUI(ctk.CTk):
         self.home_single_btn.pack(side="left", padx=4, expand=True, fill="x")
         
         self.home_continuous_btn = ctk.CTkButton(self.home_control_frame, 
-                                                 text="🔄 مراقبة مستمرة", 
+                                                 text="مراقبة مستمرة 🔄", 
                                                  width=130, height=50, 
                                                  fg_color=self.colors['bg_card2'], hover_color="#3a4050", 
                                                  font=("Arial", 12, "bold"), text_color=self.colors['text_white'],
@@ -381,7 +381,7 @@ class SniperGUI(ctk.CTk):
         # STOP BUTTON - red
         # ═══════════════════════════════════════════
         self.home_stop_btn = ctk.CTkButton(self.home_scroll, 
-                                          text="إيقاف ✦", 
+                                          text="إيقاف          ✦", 
                                           width=380, height=50, 
                                           fg_color="#781919", hover_color="#902020", 
                                           font=("Arial", 18, "bold"), text_color=self.colors['text_white'],
@@ -395,8 +395,10 @@ class SniperGUI(ctk.CTk):
         self.home_duration_frame = ctk.CTkFrame(self.home_scroll, fg_color=self.colors['bg_app'])
         self.home_duration_frame.pack(fill="x", padx=12, pady=8)
         
+        duration_icons = {15: "⇗", 30: "🕐", 60: "⏱"}
         for d in [15, 30, 60]:
-            btn = ctk.CTkButton(self.home_duration_frame, text=f"⏱ {d}s", width=110, height=50, 
+            icon = duration_icons[d]
+            btn = ctk.CTkButton(self.home_duration_frame, text=f"{icon} {d}s", width=110, height=50, 
                                fg_color=self.colors['bg_card2'], hover_color="#3a4050", 
                                font=("Arial", 14, "bold"), text_color=self.colors['text_white'],
                                corner_radius=12, border_width=1, border_color=self.colors['border_soft'],
